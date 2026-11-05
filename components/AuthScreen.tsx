@@ -30,8 +30,8 @@ export default function AuthScreen({ onAuthenticate }: AuthScreenProps) {
         <p className="eyebrow">QR-based smart parking</p>
         <h1>Enter, park, and pay with one connected flow.</h1>
         <p>
-          Choose your demo role to explore the driver experience or manage the
-          Istanbul parking network. No reservations are created.
+          Choose your demo role to explore the driver experience or manage the Istanbul parking
+          network. No reservations are created.
         </p>
 
         <div className="auth-feature-list">

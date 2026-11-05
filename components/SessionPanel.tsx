@@ -45,9 +45,7 @@ export default function SessionPanel({
         <div className="session-timer">
           <span>Elapsed time</span>
           <strong>{formatDuration(durationMinutes)}</strong>
-          {simulatedMinutes > 0 && (
-            <small>Includes {simulatedMinutes} simulated minutes</small>
-          )}
+          {simulatedMinutes > 0 && <small>Includes {simulatedMinutes} simulated minutes</small>}
         </div>
 
         <div className="session-grid">
@@ -88,11 +86,7 @@ export default function SessionPanel({
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          <button
-            className="primary-button flex-1"
-            onClick={onContinueToExit}
-            type="button"
-          >
+          <button className="primary-button flex-1" onClick={onContinueToExit} type="button">
             Continue to Exit QR
           </button>
           <button className="secondary-button" onClick={onSimulate} type="button">

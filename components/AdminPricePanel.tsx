@@ -6,19 +6,11 @@ interface AdminPricePanelProps {
   onPriceChange: (lotId: string, price: number) => void;
 }
 
-export default function AdminPricePanel({
-  lot,
-  onPriceChange
-}: AdminPricePanelProps) {
+export default function AdminPricePanel({ lot, onPriceChange }: AdminPricePanelProps) {
   return (
     <section className="admin-card">
       <div className="admin-icon">
-        <svg
-          aria-hidden="true"
-          fill="none"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-        >
+        <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
             stroke="currentColor"
@@ -37,9 +29,7 @@ export default function AdminPricePanel({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="eyebrow">Admin controls</p>
-            <h3 className="mt-1 truncate font-semibold text-white">
-              Hourly price
-            </h3>
+            <h3 className="mt-1 truncate font-semibold text-white">Hourly price</h3>
           </div>
           <span className="admin-current">{formatCurrency(lot.hourlyPrice)}</span>
         </div>
@@ -48,9 +38,7 @@ export default function AdminPricePanel({
           <input
             aria-label={`Hourly price for ${lot.name}`}
             min="1"
-            onChange={(event) =>
-              onPriceChange(lot.id, Math.max(1, Number(event.target.value)))
-            }
+            onChange={(event) => onPriceChange(lot.id, Math.max(1, Number(event.target.value)))}
             step="5"
             type="number"
             value={lot.hourlyPrice}

@@ -165,9 +165,7 @@ export default function PaymentScreen({
               id="cvv"
               inputMode="numeric"
               maxLength={4}
-              onChange={(event) =>
-                setCvv(event.target.value.replace(/\D/g, ""))
-              }
+              onChange={(event) => setCvv(event.target.value.replace(/\D/g, ""))}
               placeholder="123 or 1234"
               value={cvv}
             />
