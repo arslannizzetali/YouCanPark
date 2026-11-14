@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-import { formatCurrency, formatDuration, getDurationMinutes } from "@/lib/pricing";
+import { getDurationMinutes } from "@/lib/parking";
+import { formatCurrency, formatDuration } from "@/lib/pricing";
 import type { ParkingLot } from "@/lib/types";
 
 interface SessionPanelProps {

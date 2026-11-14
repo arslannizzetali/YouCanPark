@@ -11,12 +11,8 @@ import QRCodePanel from "@/components/QRCodePanel";
 import SessionPanel from "@/components/SessionPanel";
 import Stepper from "@/components/Stepper";
 import { initialParkingLots } from "@/data/parkingLots";
-import {
-  calculateParkingFee,
-  formatCurrency,
-  formatDuration,
-  getDurationMinutes
-} from "@/lib/pricing";
+import { estimateParkingFee, getDurationMinutes } from "@/lib/parking";
+import { formatCurrency, formatDuration } from "@/lib/pricing";
 import type { AuthUser, FlowStep, ParkingLot } from "@/lib/types";
 
 export default function Home() {
@@ -76,7 +72,7 @@ export default function Home() {
 
     setExitTime(scannedExitTime);
     setFinalDurationMinutes(duration);
-    setFinalFee(calculateParkingFee(duration, selectedLot.hourlyPrice));
+    setFinalFee(estimateParkingFee(selectedLot.hourlyPrice, duration).fee);
     setCurrentStep("payment");
   }
 
