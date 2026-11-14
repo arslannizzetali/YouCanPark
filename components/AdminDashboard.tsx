@@ -85,7 +85,7 @@ export default function AdminDashboard({
           <p className="eyebrow">Parking lot management</p>
           <h2>Live location controls</h2>
         </div>
-        <span>Local state updates</span>
+        <span>Saved to database</span>
       </div>
 
       <div className="admin-lot-grid">

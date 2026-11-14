@@ -2489,3 +2489,13 @@ footer {
     margin-top: 22px;
   }
 }
+
+.auth-error {
+  margin: 0 0 1rem;
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  border-radius: 0.75rem;
+  background: rgba(251, 113, 133, 0.12);
+  padding: 0.65rem 0.85rem;
+  color: #fecdd3;
+  font-size: 0.85rem;
+}

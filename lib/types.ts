@@ -11,6 +11,7 @@ export type OccupancyStatus = "available" | "busy" | "full";
 export type UserRole = "user" | "admin";
 
 export interface AuthUser {
+  id: string;
   fullName: string;
   phoneNumber: string;
   email: string;

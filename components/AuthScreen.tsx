@@ -1,26 +1,50 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-
-import type { AuthUser, UserRole } from "@/lib/types";
-
-interface AuthScreenProps {
-  onAuthenticate: (user: AuthUser) => void;
-}
 
 type AuthMode = "signup" | "login";
 
-export default function AuthScreen({ onAuthenticate }: AuthScreenProps) {
-  const [mode, setMode] = useState<AuthMode>("signup");
-  const [role, setRole] = useState<UserRole>("user");
-  const [fullName, setFullName] = useState("Demo Driver");
-  const [phoneNumber, setPhoneNumber] = useState("+90 555 010 2026");
+export default function AuthScreen() {
+  const router = useRouter();
+  const [mode, setMode] = useState<AuthMode>("login");
+  const [fullName, setFullName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [email, setEmail] = useState("demo@parketapp.local");
-  const [password, setPassword] = useState("parketdemo");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    onAuthenticate({ fullName, phoneNumber, email, role });
+    setError(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`/api/auth/${mode}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          mode === "signup"
+            ? { fullName, phoneNumber, email, password }
+            : { email, password }
+        )
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        role?: string;
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setError(data.error ?? "Something went wrong. Try again.");
+        return;
+      }
+
+      router.replace(data.role === "admin" ? "/admin" : "/map");
+      router.refresh();
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -30,8 +54,8 @@ export default function AuthScreen({ onAuthenticate }: AuthScreenProps) {
         <p className="eyebrow">QR-based smart parking</p>
         <h1>Enter, park, and pay with one connected flow.</h1>
         <p>
-          Choose your demo role to explore the driver experience or manage the
-          Istanbul parking network. No reservations are created.
+          Sign in as a driver to find parking, or with the seeded admin account
+          to manage the Istanbul parking network. No reservations are created.
         </p>
 
         <div className="auth-feature-list">
@@ -73,68 +97,14 @@ export default function AuthScreen({ onAuthenticate }: AuthScreenProps) {
         </div>
 
         <div className="auth-heading">
-          <p className="eyebrow">Local demo access</p>
-          <h2>{mode === "signup" ? "Create your demo account" : "Welcome back"}</h2>
-          <p>All information stays in local React state for this demo.</p>
+          <p className="eyebrow">Demo access</p>
+          <h2>{mode === "signup" ? "Create your driver account" : "Welcome back"}</h2>
+          <p>Demo accounts: demo@parketapp.local and admin@parketapp.local (passwords in prisma/seed.ts).</p>
         </div>
 
-        <fieldset className="role-selector">
-          <legend>Select role</legend>
-          <button
-            aria-pressed={role === "user"}
-            className={role === "user" ? "role-option-active" : ""}
-            onClick={() => setRole("user")}
-            type="button"
-          >
-            <span className="role-option-icon">
-              <svg
-                aria-hidden="true"
-                fill="none"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 8a7 7 0 0 0-14 0"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="1.8"
-                />
-              </svg>
-            </span>
-            <span>
-              <strong>User</strong>
-              <small>Use the QR parking flow</small>
-            </span>
-          </button>
-          <button
-            aria-pressed={role === "admin"}
-            className={role === "admin" ? "role-option-active" : ""}
-            onClick={() => setRole("admin")}
-            type="button"
-          >
-            <span className="role-option-icon">
-              <svg
-                aria-hidden="true"
-                fill="none"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12 3 5 6v5c0 4.6 2.95 8.65 7 10 4.05-1.35 7-5.4 7-10V6l-7-3Zm-3 9 2 2 4-5"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.8"
-                />
-              </svg>
-            </span>
-            <span>
-              <strong>Admin</strong>
-              <small>Manage price and occupancy</small>
-            </span>
-          </button>
-        </fieldset>
 
+        {mode === "signup" && (
+          <>
         <div className="form-field">
           <label htmlFor="auth-full-name">Full name</label>
           <input
@@ -156,6 +126,8 @@ export default function AuthScreen({ onAuthenticate }: AuthScreenProps) {
             value={phoneNumber}
           />
         </div>
+          </>
+        )}
         <div className="form-field">
           <label htmlFor="auth-email">Email</label>
           <input
@@ -180,8 +152,14 @@ export default function AuthScreen({ onAuthenticate }: AuthScreenProps) {
           />
         </div>
 
-        <button className="primary-button w-full" type="submit">
-          {mode === "signup" ? "Create Demo Account" : "Login to Demo"}
+        {error && (
+          <p className="auth-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <button className="primary-button w-full" disabled={isSubmitting} type="submit">
+          {mode === "signup" ? "Create Account" : "Login"}
         </button>
       </form>
     </section>
