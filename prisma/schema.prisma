@@ -16,6 +16,7 @@ model User {
   role         String    @default("user") // "user" | "admin"
   createdAt    DateTime  @default(now())
   sessions     Session[]
+  aiUsage      AiUsage[]
 }
 
 model Session {
@@ -38,4 +39,17 @@ model ParkingLot {
   hourlyPrice    Int
   mapX           Float
   mapY           Float
+}
+
+model AiUsage {
+  id           String   @id @default(cuid())
+  userId       String
+  feature      String // e.g. "parking-assistant"
+  inputTokens  Int
+  outputTokens Int
+  costUsd      Float
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }
