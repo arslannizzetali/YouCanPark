@@ -1,6 +1,8 @@
 import type { OccupancyStatus, ParkingLot } from "@/lib/types";
 
-export function getOccupancyRate(lot: ParkingLot): number {
+export function getOccupancyRate(
+  lot: Pick<ParkingLot, "capacity" | "occupiedSpaces">
+): number {
   return Math.round((lot.occupiedSpaces / lot.capacity) * 100);
 }
 
