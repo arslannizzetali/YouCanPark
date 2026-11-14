@@ -23,9 +23,21 @@ export function getAnthropicClient(): Anthropic {
 /** USD per million tokens. Prompts over `longContextThreshold` use the long-context rate. */
 const PRICING: Record<
   string,
-  { input: number; output: number; longContextThreshold?: number; longInput?: number; longOutput?: number }
+  {
+    input: number;
+    output: number;
+    longContextThreshold?: number;
+    longInput?: number;
+    longOutput?: number;
+  }
 > = {
-  "claude-haiku-5-5": { input: 0.1, output: 0.5, longContextThreshold: 100_000, longInput: 0.5, longOutput: 2.5 },
+  "claude-haiku-5-5": {
+    input: 0.1,
+    output: 0.5,
+    longContextThreshold: 100_000,
+    longInput: 0.5,
+    longOutput: 2.5
+  },
   "claude-sonnet-5-5": { input: 2, output: 10 },
   "claude-opus-5-5": { input: 4, output: 20 }
 };
@@ -36,8 +48,9 @@ export function estimateCostUsd(model: string, inputTokens: number, outputTokens
     console.warn(`[assistant] no price table for model "${model}"; recording cost as 0`);
     return 0;
   }
-  const isLong = price.longContextThreshold !== undefined && inputTokens > price.longContextThreshold;
-  const inputRate = isLong ? price.longInput ?? price.input : price.input;
-  const outputRate = isLong ? price.longOutput ?? price.output : price.output;
+  const isLong =
+    price.longContextThreshold !== undefined && inputTokens > price.longContextThreshold;
+  const inputRate = isLong ? (price.longInput ?? price.input) : price.input;
+  const outputRate = isLong ? (price.longOutput ?? price.output) : price.output;
   return (inputTokens * inputRate + outputTokens * outputRate) / 1_000_000;
 }

@@ -1,4 +1,6 @@
-# ParkEt — QR Tabanlı Otopark Platformu
+# YouCanPark (ParkEt) — QR Tabanlı Otopark Platformu
+
+🇬🇧 [English README](README.md)
 
 ParkEt, İstanbul için QR kodla giriş-çıkış yapılan, rezervasyonsuz bir akıllı otopark demosudur. Next.js 14 (App Router), TypeScript, Tailwind CSS, Prisma 7 (SQLite + `better-sqlite3` driver adapter) ve Anthropic Claude API ile geliştirilmiştir.
 
@@ -76,6 +78,9 @@ Oturumlar httpOnly çerez + veritabanında hash'lenmiş token ile tutulur. `midd
 | `npm run dev` | Geliştirme sunucusu |
 | `npm run build` / `npm start` | Production derleme / çalıştırma |
 | `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript tip kontrolü |
+| `npm test` | Vitest birim testleri |
+| `npm run format` | Prettier ile biçimlendirme |
 | `npm run db:migrate` | Şema değişikliğinden yeni migration oluşturur |
 | `npm run db:seed` | Demo otoparkları ve hesapları yükler |
 | `npm run db:setup` | Migration'ları uygular + seed |
@@ -85,3 +90,7 @@ Oturumlar httpOnly çerez + veritabanında hash'lenmiş token ile tutulur. `midd
 - `4242 4242 4242 4242`: ödeme başarılı
 - `4000 0000 0000 0002`: ödeme reddedilir
 - Diğer 16 haneli numaralar: ödeme başarılı
+
+## Lisans
+
+[MIT](LICENSE)

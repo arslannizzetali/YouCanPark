@@ -25,9 +25,7 @@ export default function AuthScreen() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          mode === "signup"
-            ? { fullName, phoneNumber, email, password }
-            : { email, password }
+          mode === "signup" ? { fullName, phoneNumber, email, password } : { email, password }
         )
       });
       const data = (await response.json().catch(() => ({}))) as {
@@ -54,8 +52,8 @@ export default function AuthScreen() {
         <p className="eyebrow">QR-based smart parking</p>
         <h1>Enter, park, and pay with one connected flow.</h1>
         <p>
-          Sign in as a driver to find parking, or with the seeded admin account
-          to manage the Istanbul parking network. No reservations are created.
+          Sign in as a driver to find parking, or with the seeded admin account to manage the
+          Istanbul parking network. No reservations are created.
         </p>
 
         <div className="auth-feature-list">
@@ -99,33 +97,35 @@ export default function AuthScreen() {
         <div className="auth-heading">
           <p className="eyebrow">Demo access</p>
           <h2>{mode === "signup" ? "Create your driver account" : "Welcome back"}</h2>
-          <p>Demo accounts: demo@parketapp.local and admin@parketapp.local (passwords in prisma/seed.ts).</p>
+          <p>
+            Demo accounts: demo@parketapp.local and admin@parketapp.local (passwords in
+            prisma/seed.ts).
+          </p>
         </div>
-
 
         {mode === "signup" && (
           <>
-        <div className="form-field">
-          <label htmlFor="auth-full-name">Full name</label>
-          <input
-            id="auth-full-name"
-            onChange={(event) => setFullName(event.target.value)}
-            placeholder="Full name"
-            required
-            value={fullName}
-          />
-        </div>
-        <div className="form-field">
-          <label htmlFor="auth-phone">Phone number</label>
-          <input
-            id="auth-phone"
-            onChange={(event) => setPhoneNumber(event.target.value)}
-            placeholder="+90 555 000 0000"
-            required
-            type="tel"
-            value={phoneNumber}
-          />
-        </div>
+            <div className="form-field">
+              <label htmlFor="auth-full-name">Full name</label>
+              <input
+                id="auth-full-name"
+                onChange={(event) => setFullName(event.target.value)}
+                placeholder="Full name"
+                required
+                value={fullName}
+              />
+            </div>
+            <div className="form-field">
+              <label htmlFor="auth-phone">Phone number</label>
+              <input
+                id="auth-phone"
+                onChange={(event) => setPhoneNumber(event.target.value)}
+                placeholder="+90 555 000 0000"
+                required
+                type="tel"
+                value={phoneNumber}
+              />
+            </div>
           </>
         )}
         <div className="form-field">

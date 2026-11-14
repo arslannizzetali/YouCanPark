@@ -21,7 +21,7 @@ export const assistantTools: Anthropic.Tool[] = [
       properties: {
         query: {
           type: "string",
-          description: "District or lot name, e.g. \"Kadıköy\" or \"Metro\". Omit to list all lots."
+          description: 'District or lot name, e.g. "Kadıköy" or "Metro". Omit to list all lots.'
         },
         onlyAvailable: {
           type: "boolean",
@@ -142,7 +142,9 @@ async function searchParkingLots(input: z.infer<typeof searchInput>): Promise<To
 async function estimatePrice(input: z.infer<typeof estimateInput>): Promise<ToolOutcome> {
   const lot = await prisma.parkingLot.findUnique({ where: { id: input.lotId } });
   if (!lot) {
-    return fail(`No parking lot with id "${input.lotId}". Use searchParkingLots to find valid ids.`);
+    return fail(
+      `No parking lot with id "${input.lotId}". Use searchParkingLots to find valid ids.`
+    );
   }
 
   const estimate = estimateParkingFee(lot.hourlyPrice, input.durationMinutes);
@@ -164,12 +166,22 @@ async function estimatePrice(input: z.infer<typeof estimateInput>): Promise<Tool
 async function getOccupancy(input: z.infer<typeof occupancyInput>): Promise<ToolOutcome> {
   const lot = await prisma.parkingLot.findUnique({ where: { id: input.lotId } });
   if (!lot) {
-    return fail(`No parking lot with id "${input.lotId}". Use searchParkingLots to find valid ids.`);
+    return fail(
+      `No parking lot with id "${input.lotId}". Use searchParkingLots to find valid ids.`
+    );
   }
 
   const { id, name, capacity, freeSpaces, occupancyPercent, status } = toSummary(lot);
   return {
-    result: { lotId: id, lotName: name, capacity, occupiedSpaces: lot.occupiedSpaces, freeSpaces, occupancyPercent, status },
+    result: {
+      lotId: id,
+      lotName: name,
+      capacity,
+      occupiedSpaces: lot.occupiedSpaces,
+      freeSpaces,
+      occupancyPercent,
+      status
+    },
     isError: false,
     lotIds: [lot.id]
   };
@@ -181,17 +193,23 @@ export async function runAssistantTool(name: string, rawInput: unknown): Promise
     switch (name) {
       case "searchParkingLots": {
         const parsed = searchInput.safeParse(rawInput ?? {});
-        return parsed.success ? await searchParkingLots(parsed.data) : fail("Invalid input for searchParkingLots.");
+        return parsed.success
+          ? await searchParkingLots(parsed.data)
+          : fail("Invalid input for searchParkingLots.");
       }
       case "estimatePrice": {
         const parsed = estimateInput.safeParse(rawInput);
         return parsed.success
           ? await estimatePrice(parsed.data)
-          : fail("Invalid input: lotId (string) and durationMinutes (integer 1-10080) are required.");
+          : fail(
+              "Invalid input: lotId (string) and durationMinutes (integer 1-10080) are required."
+            );
       }
       case "getOccupancy": {
         const parsed = occupancyInput.safeParse(rawInput);
-        return parsed.success ? await getOccupancy(parsed.data) : fail("Invalid input: lotId (string) is required.");
+        return parsed.success
+          ? await getOccupancy(parsed.data)
+          : fail("Invalid input: lotId (string) is required.");
       }
       default:
         return fail(`Unknown tool "${name}".`);

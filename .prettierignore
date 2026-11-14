@@ -1,0 +1,7 @@
+node_modules
+.next
+package-lock.json
+*.md
+app/generated
+prisma/migrations
+*.db

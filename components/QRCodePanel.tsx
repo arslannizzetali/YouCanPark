@@ -18,19 +18,13 @@ function isFinderCell(row: number, column: number, size: number): boolean {
 
   const localRow = row < 5 ? row : row - (size - 5);
   const localColumn = column < 5 ? column : column - (size - 5);
-  const isOuter =
-    localRow === 0 || localRow === 4 || localColumn === 0 || localColumn === 4;
+  const isOuter = localRow === 0 || localRow === 4 || localColumn === 0 || localColumn === 4;
   const isCenter = localRow >= 2 && localRow <= 2 && localColumn >= 2 && localColumn <= 2;
 
   return isOuter || isCenter;
 }
 
-export default function QRCodePanel({
-  mode,
-  lot,
-  onScan,
-  onBack
-}: QRCodePanelProps) {
+export default function QRCodePanel({ mode, lot, onScan, onBack }: QRCodePanelProps) {
   const size = 17;
   const isEntry = mode === "entry";
 
@@ -108,13 +102,9 @@ export default function QRCodePanel({
             const column = index % size;
             const isDark =
               isFinderCell(row, column, size) ||
-              ((row * 3 + column * 5 + (isEntry ? 2 : 7)) % 7 < 3 &&
-                row > 5 &&
-                column > 5);
+              ((row * 3 + column * 5 + (isEntry ? 2 : 7)) % 7 < 3 && row > 5 && column > 5);
 
-            return (
-              <span className={isDark ? "qr-cell-dark" : ""} key={index} />
-            );
+            return <span className={isDark ? "qr-cell-dark" : ""} key={index} />;
           })}
         </div>
         <div className="qr-caption">

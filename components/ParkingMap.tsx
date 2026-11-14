@@ -1,8 +1,4 @@
-import {
-  formatCurrency,
-  getOccupancyRate,
-  getOccupancyStatus
-} from "@/lib/pricing";
+import { formatCurrency, getOccupancyRate, getOccupancyStatus } from "@/lib/pricing";
 import type { ParkingLot } from "@/lib/types";
 
 interface ParkingMapProps {
@@ -26,9 +22,7 @@ export default function ParkingMap({
       <div className="map-toolbar">
         <div>
           <p className="eyebrow">Live parking map</p>
-          <h2 className="mt-1 text-xl font-semibold text-white">
-            Istanbul parking network
-          </h2>
+          <h2 className="mt-1 text-xl font-semibold text-white">Istanbul parking network</h2>
         </div>
         <div className="live-chip">
           <span />
@@ -47,11 +41,7 @@ export default function ParkingMap({
           viewBox="0 0 1000 600"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <g
-            fill="none"
-            stroke="rgba(148, 186, 210, .25)"
-            strokeLinecap="round"
-          >
+          <g fill="none" stroke="rgba(148, 186, 210, .25)" strokeLinecap="round">
             <path d="M-50 455 C180 390 280 515 465 430" strokeWidth="9" />
             <path d="M50 180 C250 235 285 150 475 245" strokeWidth="7" />
             <path d="M95 20 C175 145 190 250 320 360" strokeWidth="6" />

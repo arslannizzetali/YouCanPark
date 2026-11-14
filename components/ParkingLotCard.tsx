@@ -1,8 +1,4 @@
-import {
-  formatCurrency,
-  getOccupancyRate,
-  getOccupancyStatus
-} from "@/lib/pricing";
+import { formatCurrency, getOccupancyRate, getOccupancyStatus } from "@/lib/pricing";
 import type { ParkingLot } from "@/lib/types";
 
 interface ParkingLotCardProps {
@@ -17,11 +13,7 @@ const statusCopy = {
   full: "Nearly full"
 };
 
-export default function ParkingLotCard({
-  lot,
-  isSelected,
-  onSelect
-}: ParkingLotCardProps) {
+export default function ParkingLotCard({ lot, isSelected, onSelect }: ParkingLotCardProps) {
   const occupancyRate = getOccupancyRate(lot);
   const status = getOccupancyStatus(occupancyRate);
   const availableSpaces = lot.capacity - lot.occupiedSpaces;
@@ -39,9 +31,7 @@ export default function ParkingLotCard({
             <span className={`status-dot status-${status}`} />
             <span className="status-label">{statusCopy[status]}</span>
           </div>
-          <h3 className="truncate text-base font-semibold text-white">
-            {lot.name}
-          </h3>
+          <h3 className="truncate text-base font-semibold text-white">{lot.name}</h3>
           <p className="mt-1 text-xs text-slate-400">{lot.district}, Istanbul</p>
         </div>
         <div className="price-pill">

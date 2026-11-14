@@ -67,7 +67,13 @@ export async function POST(request: Request) {
       return null;
     }
     return tx.aiUsage.create({
-      data: { userId: user.id, feature: ASSISTANT_FEATURE, inputTokens: 0, outputTokens: 0, costUsd: 0 }
+      data: {
+        userId: user.id,
+        feature: ASSISTANT_FEATURE,
+        inputTokens: 0,
+        outputTokens: 0,
+        costUsd: 0
+      }
     });
   });
 
@@ -129,11 +135,18 @@ export async function POST(request: Request) {
           const message = await response.finalMessage();
           inputTokens += message.usage.input_tokens;
           outputTokens += message.usage.output_tokens;
-          costUsd += estimateCostUsd(model, message.usage.input_tokens, message.usage.output_tokens);
+          costUsd += estimateCostUsd(
+            model,
+            message.usage.input_tokens,
+            message.usage.output_tokens
+          );
           finalText += roundText;
 
           if (message.stop_reason === "refusal") {
-            send({ type: "text", text: "\nBu isteğe yanıt veremiyorum. Otoparklarla ilgili başka bir soru sorabilirsiniz." });
+            send({
+              type: "text",
+              text: "\nBu isteğe yanıt veremiyorum. Otoparklarla ilgili başka bir soru sorabilirsiniz."
+            });
             break;
           }
 
@@ -156,7 +169,10 @@ export async function POST(request: Request) {
           const toolResults: Anthropic.ToolResultBlockParam[] = await Promise.all(
             toolUses.map(async (toolUse) => {
               const outcome = await runAssistantTool(toolUse.name, toolUse.input);
-              const result = outcome.result as { lots?: Array<{ id: string; name: string }>; lotName?: string };
+              const result = outcome.result as {
+                lots?: Array<{ id: string; name: string }>;
+                lotName?: string;
+              };
               for (const lot of result.lots ?? []) {
                 touchedLots.set(lot.id, lot.name);
               }
@@ -178,7 +194,10 @@ export async function POST(request: Request) {
           messages.push({ role: "user", content: toolResults });
 
           if (round === MAX_TOOL_ROUNDS - 1) {
-            send({ type: "text", text: "\nŞu an bu soruyu tamamlayamadım, lütfen daha kısa sorun." });
+            send({
+              type: "text",
+              text: "\nŞu an bu soruyu tamamlayamadım, lütfen daha kısa sorun."
+            });
           }
         }
 

@@ -28,8 +28,8 @@ export default function MapView({ lots, assistantEnabled }: MapViewProps) {
           <p className="eyebrow">Fast entry. Fair pricing. Easy exit.</p>
           <h1>Park with one QR scan.</h1>
           <p>
-            Find a location, scan at the gate, and pay only after your exit
-            scan. No reservations and no advance charges.
+            Find a location, scan at the gate, and pay only after your exit scan. No reservations
+            and no advance charges.
           </p>
         </div>
         <div className="qr-rule-card">

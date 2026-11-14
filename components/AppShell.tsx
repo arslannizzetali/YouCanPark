@@ -45,9 +45,7 @@ export default function AppShell({ user, children }: AppShellProps) {
 
       {children}
 
-      <footer>
-        ParkEtApp demo | SQLite database | No real payments or camera access
-      </footer>
+      <footer>ParkEtApp demo | SQLite database | No real payments or camera access</footer>
     </main>
   );
 }

@@ -94,61 +94,58 @@ export default function ParkingFlow({ initialLot }: ParkingFlowProps) {
         />
       )}
 
-        {currentStep === "done" && (
-          <section className="done-card flow-card">
-            <div className="done-gate">
-              <div className="gate-post" />
-              <div className="gate-arm" />
-              <div className="gate-road" />
+      {currentStep === "done" && (
+        <section className="done-card flow-card">
+          <div className="done-gate">
+            <div className="gate-post" />
+            <div className="gate-arm" />
+            <div className="gate-road" />
+          </div>
+          <div className="done-copy">
+            <div className="done-check">
+              <svg
+                aria-hidden="true"
+                fill="none"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="m6 12 4 4 8-9"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2.5"
+                />
+              </svg>
             </div>
-            <div className="done-copy">
-              <div className="done-check">
-                <svg
-                  aria-hidden="true"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="m6 12 4 4 8-9"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2.5"
-                  />
-                </svg>
-              </div>
-              <p className="eyebrow">Session complete</p>
-              <h2>Have a safe drive.</h2>
-              <p>
-                Your payment was confirmed and the exit gate is open. No
-                reservation was created.
-              </p>
-              <div className="done-stats">
-                <span>
-                  <small>Duration</small>
-                  <strong>{formatDuration(finalDurationMinutes)}</strong>
-                </span>
-                <span>
-                  <small>Paid</small>
-                  <strong>{formatCurrency(finalFee)}</strong>
-                </span>
-                <span>
-                  <small>Exit time</small>
-                  <strong>
-                    {exitTime?.toLocaleTimeString("en-US", {
-                      hour: "2-digit",
-                      minute: "2-digit"
-                    })}
-                  </strong>
-                </span>
-              </div>
-              <Link className="primary-button" href="/map">
-                Start New Parking Session
-              </Link>
+            <p className="eyebrow">Session complete</p>
+            <h2>Have a safe drive.</h2>
+            <p>Your payment was confirmed and the exit gate is open. No reservation was created.</p>
+            <div className="done-stats">
+              <span>
+                <small>Duration</small>
+                <strong>{formatDuration(finalDurationMinutes)}</strong>
+              </span>
+              <span>
+                <small>Paid</small>
+                <strong>{formatCurrency(finalFee)}</strong>
+              </span>
+              <span>
+                <small>Exit time</small>
+                <strong>
+                  {exitTime?.toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                  })}
+                </strong>
+              </span>
             </div>
-          </section>
-        )}
+            <Link className="primary-button" href="/map">
+              Start New Parking Session
+            </Link>
+          </div>
+        </section>
+      )}
     </>
   );
 }

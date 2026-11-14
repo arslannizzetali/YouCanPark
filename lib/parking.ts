@@ -16,10 +16,7 @@ export function getBillableHours(durationMinutes: number): number {
   return Math.max(1, Math.ceil(Math.max(0, durationMinutes) / 60));
 }
 
-export function estimateParkingFee(
-  hourlyPrice: number,
-  durationMinutes: number
-): FeeEstimate {
+export function estimateParkingFee(hourlyPrice: number, durationMinutes: number): FeeEstimate {
   const billableHours = getBillableHours(durationMinutes);
   return {
     durationMinutes,
@@ -29,14 +26,8 @@ export function estimateParkingFee(
   };
 }
 
-export function getDurationMinutes(
-  entryTime: Date,
-  exitTime: Date,
-  simulatedMinutes = 0
-): number {
-  const elapsedMinutes = Math.ceil(
-    Math.max(0, exitTime.getTime() - entryTime.getTime()) / 60_000
-  );
+export function getDurationMinutes(entryTime: Date, exitTime: Date, simulatedMinutes = 0): number {
+  const elapsedMinutes = Math.ceil(Math.max(0, exitTime.getTime() - entryTime.getTime()) / 60_000);
 
   return Math.max(1, elapsedMinutes + simulatedMinutes);
 }

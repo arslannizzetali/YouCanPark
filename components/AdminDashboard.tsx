@@ -1,8 +1,4 @@
-import {
-  formatCurrency,
-  getOccupancyRate,
-  getOccupancyStatus
-} from "@/lib/pricing";
+import { formatCurrency, getOccupancyRate, getOccupancyStatus } from "@/lib/pricing";
 import type { ParkingLot } from "@/lib/types";
 
 interface AdminDashboardProps {
@@ -35,8 +31,8 @@ export default function AdminDashboard({
           <p className="eyebrow">Admin control center</p>
           <h1>Welcome, {adminName}.</h1>
           <p>
-            Manage live hourly prices and occupied slot counts across the
-            Istanbul parking network. Reservations are not supported.
+            Manage live hourly prices and occupied slot counts across the Istanbul parking network.
+            Reservations are not supported.
           </p>
         </div>
         <div className="admin-shield">
@@ -126,10 +122,7 @@ export default function AdminDashboard({
                       aria-label={`Hourly price for ${lot.name}`}
                       min="1"
                       onChange={(event) =>
-                        onPriceChange(
-                          lot.id,
-                          Math.max(1, Number(event.target.value))
-                        )
+                        onPriceChange(lot.id, Math.max(1, Number(event.target.value)))
                       }
                       step="5"
                       type="number"
@@ -146,10 +139,7 @@ export default function AdminDashboard({
                       max={lot.capacity}
                       min="0"
                       onChange={(event) =>
-                        onOccupiedSpacesChange(
-                          lot.id,
-                          Number(event.target.value)
-                        )
+                        onOccupiedSpacesChange(lot.id, Number(event.target.value))
                       }
                       type="number"
                       value={lot.occupiedSpaces}

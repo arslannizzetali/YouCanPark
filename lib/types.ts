@@ -1,10 +1,4 @@
-export type FlowStep =
-  | "map"
-  | "entry"
-  | "parked"
-  | "exit"
-  | "payment"
-  | "done";
+export type FlowStep = "map" | "entry" | "parked" | "exit" | "payment" | "done";
 
 export type OccupancyStatus = "available" | "busy" | "full";
 

@@ -16,12 +16,18 @@ function escapeRegExp(value: string): string {
 }
 
 export function redactPersonalData(text: string, knownNames: string[] = []): string {
-  let result = text.replace(EMAIL, "[e-posta]").replace(PHONE, "[telefon]").replace(PLATE, "[plaka]");
+  let result = text
+    .replace(EMAIL, "[e-posta]")
+    .replace(PHONE, "[telefon]")
+    .replace(PLATE, "[plaka]");
 
   for (const name of knownNames) {
     for (const part of name.split(/\s+/)) {
       if (part.length >= 3) {
-        result = result.replace(new RegExp(`(?<![\\p{L}])${escapeRegExp(part)}(?![\\p{L}])`, "giu"), "[ad]");
+        result = result.replace(
+          new RegExp(`(?<![\\p{L}])${escapeRegExp(part)}(?![\\p{L}])`, "giu"),
+          "[ad]"
+        );
       }
     }
   }

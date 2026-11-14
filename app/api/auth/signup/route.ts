@@ -23,7 +23,10 @@ export async function POST(request: Request) {
   }
 
   if (await prisma.user.findUnique({ where: { email } })) {
-    return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
+    return NextResponse.json(
+      { error: "An account with this email already exists." },
+      { status: 409 }
+    );
   }
 
   // Self sign-up always creates a driver account; admins are seeded.

@@ -53,12 +53,18 @@ export default function AssistantPanel({ enabled, onSuggestLots }: AssistantPane
     }
 
     const history: AssistantChatMessage[] = [
-      ...entries.filter((entry) => !entry.isError && entry.content).map(({ role, content }) => ({ role, content })),
+      ...entries
+        .filter((entry) => !entry.isError && entry.content)
+        .map(({ role, content }) => ({ role, content })),
       { role: "user" as const, content: text }
     ].slice(-HISTORY_LIMIT);
 
     setInput("");
-    setEntries((current) => [...current, { role: "user", content: text }, { role: "assistant", content: "" }]);
+    setEntries((current) => [
+      ...current,
+      { role: "user", content: text },
+      { role: "assistant", content: "" }
+    ]);
     setIsStreaming(true);
 
     const controller = new AbortController();
@@ -74,7 +80,11 @@ export default function AssistantPanel({ enabled, onSuggestLots }: AssistantPane
 
       if (!response.ok || !response.body) {
         const data = (await response.json().catch(() => ({}))) as { error?: string };
-        updateLast((entry) => ({ ...entry, content: data.error ?? "Asistana ulaşılamadı.", isError: true }));
+        updateLast((entry) => ({
+          ...entry,
+          content: data.error ?? "Asistana ulaşılamadı.",
+          isError: true
+        }));
         return;
       }
 
@@ -109,7 +119,11 @@ export default function AssistantPanel({ enabled, onSuggestLots }: AssistantPane
       }
     } catch (error) {
       if ((error as Error).name !== "AbortError") {
-        updateLast((entry) => ({ ...entry, content: "Bağlantı kesildi. Tekrar deneyin.", isError: true }));
+        updateLast((entry) => ({
+          ...entry,
+          content: "Bağlantı kesildi. Tekrar deneyin.",
+          isError: true
+        }));
       }
     } finally {
       setIsStreaming(false);
@@ -159,7 +173,9 @@ export default function AssistantPanel({ enabled, onSuggestLots }: AssistantPane
               key={index}
             >
               {entry.content ||
-                (isStreaming && index === entries.length - 1 ? <span className="assistant-typing">Yazıyor…</span> : null)}
+                (isStreaming && index === entries.length - 1 ? (
+                  <span className="assistant-typing">Yazıyor…</span>
+                ) : null)}
               {entry.lots && entry.lots.length > 0 && (
                 <div className="assistant-lots">
                   {entry.lots.map((lot) => (
@@ -183,11 +199,17 @@ export default function AssistantPanel({ enabled, onSuggestLots }: AssistantPane
           placeholder={enabled ? "Örn. Beşiktaş'ta 3 saat kaç TL?" : "Asistan kapalı"}
           value={input}
         />
-        <button className="primary-button" disabled={!enabled || isStreaming || !input.trim()} type="submit">
+        <button
+          className="primary-button"
+          disabled={!enabled || isStreaming || !input.trim()}
+          type="submit"
+        >
           Sor
         </button>
       </form>
-      <small className="assistant-note">Kişisel bilgileriniz (ad, e-posta, plaka) asistana gönderilmez.</small>
+      <small className="assistant-note">
+        Kişisel bilgileriniz (ad, e-posta, plaka) asistana gönderilmez.
+      </small>
     </section>
   );
 }
