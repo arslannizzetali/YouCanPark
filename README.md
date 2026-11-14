@@ -1,6 +1,8 @@
 # ParkEtApp
 
-ParkEtApp is a polished local demo of a QR-based smart parking flow for Istanbul. It is built with Next.js 14, TypeScript, and Tailwind CSS and uses local state only.
+ParkEtApp is a demo of a QR-based smart parking flow for Istanbul, built with Next.js 14, TypeScript, Tailwind CSS, Prisma 7 (SQLite) and an AI parking assistant on the Claude API.
+
+**Turkish documentation, setup and the AI assistant details: [README.tr.md](README.tr.md).**
 
 ## Product Rules
 
@@ -13,8 +15,8 @@ ParkEtApp is a polished local demo of a QR-based smart parking flow for Istanbul
 
 ## Demo Flow
 
-1. Select one of three Istanbul parking locations on the mock map or location cards.
-2. Optionally change the selected location's hourly price in the admin control.
+1. Sign in and select one of three Istanbul parking locations on `/map`, or ask the AI assistant.
+2. Optionally change a location's hourly price as admin on `/admin`.
 3. Continue to the entry gate and click **Scan Entry QR**.
 4. While parked, click **Simulate +30 minutes** as many times as needed.
 5. Continue to the exit gate and click **Scan Exit QR**.
@@ -31,10 +33,12 @@ ParkEtApp is a polished local demo of a QR-based smart parking flow for Istanbul
 
 ```bash
 npm install
+cp .env.example .env   # set ANTHROPIC_API_KEY to enable the assistant
+npm run db:setup
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) and sign in with `demo@parketapp.local` / `parketdemo` (admin: `admin@parketapp.local` / `parketadmin`).
 
 ## Production Build
 
@@ -49,5 +53,6 @@ npm start
 - React 18
 - TypeScript
 - Tailwind CSS
-- Local component state
-- CSS and SVG visuals with no external map, QR, payment, database, or camera services
+- Prisma 7 with SQLite (better-sqlite3 driver adapter)
+- Anthropic Claude API (`@anthropic-ai/sdk`) for the parking assistant
+- CSS and SVG visuals with no external map, QR, payment, or camera services
