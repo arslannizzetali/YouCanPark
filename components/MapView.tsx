@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import AssistantPanel from "@/components/AssistantPanel";
 import ParkingLotCard from "@/components/ParkingLotCard";
 import ParkingMap from "@/components/ParkingMap";
 import Stepper from "@/components/Stepper";
@@ -10,10 +12,13 @@ import type { ParkingLot } from "@/lib/types";
 
 interface MapViewProps {
   lots: ParkingLot[];
+  assistantEnabled: boolean;
 }
 
-export default function MapView({ lots }: MapViewProps) {
+export default function MapView({ lots, assistantEnabled }: MapViewProps) {
+  const router = useRouter();
   const [selectedLotId, setSelectedLotId] = useState<string | null>(null);
+  const [suggestedLotIds, setSuggestedLotIds] = useState<string[]>([]);
   const selectedLot = lots.find((lot) => lot.id === selectedLotId) ?? null;
 
   return (
@@ -59,7 +64,16 @@ export default function MapView({ lots }: MapViewProps) {
       <Stepper currentStep="map" />
 
       <div className="space-y-6">
-        <ParkingMap lots={lots} onSelectLot={setSelectedLotId} selectedLotId={selectedLotId} />
+        <div className="map-layout">
+          <ParkingMap
+            highlightedLotIds={suggestedLotIds}
+            lots={lots}
+            onOpenLot={(lotId) => router.push(`/park/${lotId}`)}
+            onSelectLot={setSelectedLotId}
+            selectedLotId={selectedLotId}
+          />
+          <AssistantPanel enabled={assistantEnabled} onSuggestLots={setSuggestedLotIds} />
+        </div>
 
         <section>
           <div className="section-heading">

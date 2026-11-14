@@ -2499,3 +2499,209 @@ footer {
   color: #fecdd3;
   font-size: 0.85rem;
 }
+
+/* ---------- Map + AI assistant layout ---------- */
+
+.map-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: stretch;
+  }
+}
+
+.map-marker-highlighted {
+  z-index: 8;
+}
+
+.map-marker-highlighted .map-marker-pin {
+  animation: marker-pulse 1.6s ease-out infinite;
+}
+
+.map-marker-highlighted .map-marker-card {
+  border-color: var(--cyan);
+}
+
+.map-marker-badge {
+  margin-top: 4px;
+  color: var(--cyan);
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@keyframes marker-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(35, 213, 213, 0.55), 0 9px 24px rgba(0, 0, 0, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(35, 213, 213, 0), 0 9px 24px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-marker-highlighted .map-marker-pin {
+    animation: none;
+    box-shadow: 0 0 0 5px rgba(35, 213, 213, 0.45);
+  }
+}
+
+.assistant-panel {
+  display: flex;
+  min-height: 420px;
+  max-height: 620px;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid rgba(148, 186, 210, 0.14);
+  border-radius: 1.25rem;
+  background: rgba(13, 27, 45, 0.85);
+  padding: 1rem;
+}
+
+.assistant-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.assistant-header h2 {
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.assistant-mark {
+  display: grid;
+  height: 38px;
+  width: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(35, 213, 213, 0.14);
+  color: var(--cyan);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.assistant-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.assistant-empty p {
+  color: #9fb3c6;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.assistant-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.assistant-examples button {
+  border: 1px solid rgba(148, 186, 210, 0.2);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  color: #d6e4f0;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.assistant-examples button:hover {
+  border-color: var(--cyan);
+  color: white;
+}
+
+.assistant-bubble {
+  max-width: 92%;
+  border-radius: 1rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.assistant-bubble-user {
+  align-self: flex-end;
+  background: rgba(255, 212, 71, 0.16);
+  color: #fff6d6;
+}
+
+.assistant-bubble-assistant {
+  align-self: flex-start;
+  background: rgba(18, 37, 59, 0.95);
+  color: #e2ecf5;
+}
+
+.assistant-bubble-error {
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  color: #fecdd3;
+}
+
+.assistant-typing {
+  color: #839aae;
+}
+
+.assistant-lots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  white-space: normal;
+}
+
+.assistant-lots a {
+  border: 1px solid var(--cyan);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  color: var(--cyan);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.assistant-lots a:hover {
+  background: rgba(35, 213, 213, 0.12);
+}
+
+.assistant-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.assistant-form input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid rgba(148, 186, 210, 0.2);
+  border-radius: 0.8rem;
+  background: rgba(7, 17, 31, 0.8);
+  padding: 0.6rem 0.8rem;
+  color: white;
+  font-size: 0.88rem;
+}
+
+.assistant-form input:focus {
+  border-color: var(--cyan);
+  outline: none;
+}
+
+.assistant-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.assistant-note {
+  color: #6f879b;
+  font-size: 0.7rem;
+}

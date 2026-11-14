@@ -32,7 +32,7 @@ const requestSchema = z.object({
     )
     .min(1)
     .max(20)
-    .refine((messages) => messages[messages.length - 1].role === "user", {
+    .refine((messages) => messages.at(-1)?.role === "user", {
       message: "The last message must come from the user."
     })
 });

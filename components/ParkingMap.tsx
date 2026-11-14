@@ -9,12 +9,17 @@ interface ParkingMapProps {
   lots: ParkingLot[];
   selectedLotId: string | null;
   onSelectLot: (lotId: string) => void;
+  /** Lots suggested by the assistant: highlighted, and a click opens /park/[id]. */
+  highlightedLotIds?: string[];
+  onOpenLot?: (lotId: string) => void;
 }
 
 export default function ParkingMap({
   lots,
   selectedLotId,
-  onSelectLot
+  onSelectLot,
+  highlightedLotIds = [],
+  onOpenLot
 }: ParkingMapProps) {
   return (
     <section className="map-shell">
@@ -68,15 +73,16 @@ export default function ParkingMap({
           const occupancyRate = getOccupancyRate(lot);
           const status = getOccupancyStatus(occupancyRate);
           const isSelected = lot.id === selectedLotId;
+          const isHighlighted = highlightedLotIds.includes(lot.id) && Boolean(onOpenLot);
 
           return (
             <button
-              aria-label={`Select ${lot.name}`}
+              aria-label={isHighlighted ? `Open suggested ${lot.name}` : `Select ${lot.name}`}
               className={`map-marker marker-${status} ${
                 isSelected ? "map-marker-selected" : ""
-              }`}
+              } ${isHighlighted ? "map-marker-highlighted" : ""}`}
               key={lot.id}
-              onClick={() => onSelectLot(lot.id)}
+              onClick={() => (isHighlighted ? onOpenLot?.(lot.id) : onSelectLot(lot.id))}
               style={{
                 left: `${lot.mapPosition.x}%`,
                 top: `${lot.mapPosition.y}%`
@@ -104,6 +110,7 @@ export default function ParkingMap({
                 <span>
                   {occupancyRate}% | {formatCurrency(lot.hourlyPrice)}/hr
                 </span>
+                {isHighlighted && <em className="map-marker-badge">Önerilen · Park et →</em>}
               </span>
             </button>
           );
