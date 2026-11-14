@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  fullName     String
+  phoneNumber  String
+  passwordHash String
+  role         String    @default("user") // "user" | "admin"
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+}
+
+model Session {
+  // sha256 of the session token stored in the cookie
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ParkingLot {
+  id             String @id
+  name           String
+  district       String
+  capacity       Int
+  occupiedSpaces Int
+  hourlyPrice    Int
+  mapX           Float
+  mapY           Float
+}
